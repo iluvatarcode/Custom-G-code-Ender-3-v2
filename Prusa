@@ -1,0 +1,24 @@
+//Start G-Code
+G28 Y0 X0 Z0  ;
+M140 S[first_layer_bed_temperature] ; set bed temp
+M104 S[first_layer_temperature] ; set extruder temp
+M190 S[first_layer_bed_temperature] ; wait for bed temp
+M109 S[first_layer_temperature] ; wait for extruder temp
+M300 S1000 P500 ; chirp
+G1 Y0.0 X0.0 F4000.0 ; go outside print area
+G1 Z0.0 F300.0; 
+G1 X90 E15.0  F1000.0 ; intro line
+G92 E0.0
+
+
+
+//End G-code
+M104 S0 ; turn off temperature
+M140 S0; Turn off Bedd
+G1 E-2 F900;  Retract Filament to minimize droping filament while still cooling nozzle
+
+G1 X5.0 F2000
+G1 Y220 F1000;
+M84     ; disable motors
+M107 ; turn off fan
+M300 S100 P500 ; chirp
